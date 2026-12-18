@@ -1,0 +1,104 @@
+services:
+  collector:
+    build:
+      context: .
+      dockerfile: collector/Dockerfile
+    container_name: syspet-collector
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /app/data
+      HISTORY_FILE: /app/data/history.csv
+      ALERTS_FILE: /app/data/alerts.log
+      COLLECT_INTERVAL: "5"
+      HOST_PROC: /host-proc
+      HOST_ROOT: /host-root
+      HOST_NET: /host-net/dev
+      NETWORK_INTERFACE: eth0
+      CPU_WARNING: "80"
+      MEMORY_WARNING: "80"
+      DISK_FREE_WARNING_GB: "5"
+      SWAP_WARNING: "50"
+    volumes:
+      - ./data:/app/data
+      - /:/host-root:ro
+      - /proc:/host-proc:ro
+      - /proc/self/net:/host-net:ro
+      - /sys:/host-sys:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    user: "1000:1000"
+
+  brain:
+    build:
+      context: .
+      dockerfile: brain/Dockerfile
+    container_name: syspet-brain
+    restart: unless-stopped
+    environment:
+      HISTORY_FILE: /app/data/history.csv
+      CPU_WARNING: "80"
+      MEMORY_WARNING: "80"
+      DISK_FREE_WARNING_GB: "5"
+      SWAP_WARNING: "50"
+    volumes:
+      - ./data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    user: "1000:1000"
+    depends_on:
+      - collector
+
+  guard:
+    build:
+      context: .
+      dockerfile: guard/Dockerfile
+    container_name: syspet-guard
+    restart: unless-stopped
+    volumes:
+      - ./data:/project/data
+      - /var/log/auth.log:/host-auth.log:ro
+    group_add:
+      - "4"
+    environment:
+      AUTH_LOG: /host-auth.log
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    user: "1000:1000"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: syspet-web
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    user: "1000:1000"
+    depends_on:
+      - collector
+      - brain
+      - guard

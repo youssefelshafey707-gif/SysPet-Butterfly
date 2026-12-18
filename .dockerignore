@@ -1,0 +1,10 @@
+.venv/
+backups/
+.git/
+**/__pycache__/
+**/*.pyc
+**/*:Zone.Identifier
+data/*.csv
+data/*.log
+data/*.baseline
+data/*.sha256

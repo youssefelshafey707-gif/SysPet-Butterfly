@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SysPet — Last Hour Report</title>
+<style>
+body{margin:0;padding:28px;background:#0d1020;color:#f3f2ff;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1200px;margin:auto}
+.panel{background:#171c33;border:1px solid #303858;border-radius:16px;padding:22px}
+h1{color:#d8c7ff}p{color:#a6aecb}
+a{color:#c9b5ff}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px;text-align:left;border-bottom:1px solid #303858;white-space:nowrap}
+th{color:#d8c7ff}
+.empty{padding:20px;color:#f4c96b}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/">← Back to Dashboard</a></p>
+  <section class="panel">
+    <h1>SysPet — System Report</h1>
+    <p>Reporting period: {{ period_start }} to {{ generated_at }}</p>
+    <p>Measurements collected in this period: {{ rows|length }}</p>
+    {% if rows %}
+    <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Timestamp</th><th>CPU %</th><th>Memory %</th>
+        <th>Disk Free GB</th><th>Disk %</th><th>Load 1m</th>
+        <th>Network RX Bytes</th><th>Network TX Bytes</th>
+        <th>Temperature °C</th><th>Swap %</th>
+      </tr></thead>
+      <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.timestamp }}</td>
+        <td>{{ row.cpu_pct }}</td>
+        <td>{{ row.mem_pct }}</td>
+        <td>{{ row.disk_free_gb }}</td>
+        <td>{{ row.disk_pct }}</td>
+        <td>{{ row.load1 }}</td>
+        <td>{{ row.net_rx_bytes }}</td>
+        <td>{{ row.net_tx_bytes }}</td>
+        <td>{{ row.temp_c or "Unavailable" }}</td>
+        <td>{{ row.swap_pct }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="empty">No valid measurements were found in the last 60 minutes.</p>
+    {% endif %}
+  </section>
+</main>
+</body>
+</html>
