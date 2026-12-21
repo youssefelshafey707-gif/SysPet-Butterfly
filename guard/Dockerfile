@@ -1,19 +1,7 @@
 FROM alpine:3.21
-
-RUN apk add --no-cache bash coreutils procps iproute2 gawk \
-    && addgroup -g 1000 syspet \
-    && adduser -D -u 1000 -G syspet syspet
-
-WORKDIR /project
-
-COPY collector/ /project/collector/
-COPY brain/ /project/brain/
-COPY guard/ /project/guard/
-
-RUN chmod +x /project/guard/guard.sh \
-    && mkdir -p /project/data /tmp \
-    && chown -R syspet:syspet /project
-
-USER 1000:1000
-
-CMD ["bash", "/project/guard/guard.sh"]
+RUN apk add --no-cache bash procps grep coreutils util-linux iproute2
+WORKDIR /app
+COPY guard.sh ./
+RUN chmod 0555 /app/guard.sh && adduser -D -u 10003 syspet
+USER syspet
+CMD ["/bin/bash", "/app/guard.sh"]
