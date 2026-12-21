@@ -1,16 +1,38 @@
-.venv/
-__pycache__/
-*.pyc
-*.pyo
+# Environment variables and secrets
 .env
-.env.*
-!.env.example
-backups/
-*.tmp
-*.log
-*.csv
-data/*
+config/config.env
+
+# Runtime data
+data/*.csv
+data/*.log
+data/*.json
 !data/.gitkeep
 
-# Windows metadata
-*:Zone.Identifier
+# Evidence
+evidence/stress-diary/*
+!evidence/stress-diary/.gitkeep
+!evidence/stress-diary/cpu-stress-recovery.txt
+
+# Python
+__pycache__/
+
+# Generated reports
+reports/last-hour-report.html
+
+# Old backups and duplicate project copies
+/backup/
+/pharaoh_syspet/
+/assets/
+/pharaoh_syspet_frontend.zip
+/SysPet_Football_Legend_Assets.zip
+
+# Local frontend backup snapshots
+/web/*.before-*
+data/alert-state
+
+# Keep real stress-test evidence under version control
+!evidence/stress-diary/*.csv
+!evidence/stress-diary/*.txt
+!evidence/stress-diary/*.png
+!evidence/stress-diary/*.jpg
+!evidence/stress-diary/*.jpeg

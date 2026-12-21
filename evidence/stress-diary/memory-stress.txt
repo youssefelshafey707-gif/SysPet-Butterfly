@@ -1,0 +1,22 @@
+SysPet Memory Stress and Recovery Experiment
+Date: 2026-12-21
+
+Experiment:
+Allocated and touched 512 MB using Python bytearray.
+Held the allocation for 40 seconds, then released it.
+
+Collector observations:
+Before: 972 MB (12.5%)
+During: 1507 MB (19.3%)
+After: 994 MB (12.8%)
+
+Observed increase:
+535 MB in reported memory usage.
+
+Result:
+PASS - Collector recorded increased memory usage during allocation.
+PASS - Memory usage decreased after releasing the allocation.
+
+Note:
+The earlier 256 MB attempt did not show a clear increase in the displayed
+collector samples. The 512 MB attempt produced a clear recorded change.
