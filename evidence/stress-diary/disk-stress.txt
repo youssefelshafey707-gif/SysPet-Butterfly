@@ -1,0 +1,10 @@
+SysPet Disk Stress Experiment
+Date: 2026-12-21T23:17:02+02:00
+Command: fallocate -l 1G big.tmp
+
+Created file:
+-rw-r--r-- 1 loqyouseef loqyouseef 1.0G Dec 21 23:16 big.tmp
+
+Filesystem after allocation:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G  2.8G  953G   1% /

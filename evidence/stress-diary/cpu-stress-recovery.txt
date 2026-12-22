@@ -1,0 +1,25 @@
+SysPet CPU Stress and Recovery Experiment
+Date: 2026-12-17
+
+Experiment:
+Started 15 temporary CPU stress processes using yes > /dev/null.
+The processes ran for 30 seconds and were then stopped.
+
+Observed stress metrics:
+CPU: approximately 75.4%
+Load average: reached 5.22
+Mood during stress: Worried
+
+Recovery observations:
+CPU returned to approximately 0.0%.
+Load average gradually decreased to 0.95.
+Brain prediction risk: false
+Mood after recovery: Happy
+
+Result:
+PASS - CPU stress was detected through live monitoring.
+PASS - Recovery was observed after stopping the stress processes.
+
+Note:
+The mood was Worried rather than Tired because the Brain prediction
+had higher priority in the configured mood decision order.
