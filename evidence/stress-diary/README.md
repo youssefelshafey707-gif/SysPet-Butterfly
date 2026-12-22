@@ -36,3 +36,12 @@ Important:
 These are one set of experiments on one WSL2 environment. They do not
 represent separate experiments for every team member. Screenshots must
 be added separately if required by the submission.
+
+## Team Members
+
+- [Youssef Elshafey](member-youssef-elshafey.md)
+- [Youssef Kamal](member-youssef-kamal.md)
+- [Maram Awad](member-maram-awad.md)
+
+Each member's experiments are recorded separately. Original timestamps,
+screenshots, and matching history.csv evidence are pending collection.
