@@ -1,15 +1,7 @@
 FROM alpine:3.21
-
-RUN apk add --no-cache bash coreutils gawk
-
+RUN apk add --no-cache bash gawk coreutils
 WORKDIR /app
-COPY brain/brain.sh /app/brain.sh
-
-RUN chmod +x /app/brain.sh \
-    && addgroup -g 1000 syspet \
-    && adduser -D -u 1000 -G syspet syspet
-
-USER 1000:1000
-
-# The Brain periodically updates its prediction file.
-CMD ["sh", "-c", "while true; do bash /app/brain.sh > /app/data/prediction.json.tmp 2>/dev/null && mv /app/data/prediction.json.tmp /app/data/prediction.json; sleep 5; done"]
+COPY brain.sh ./
+RUN chmod 0555 /app/brain.sh && adduser -D -u 10002 syspet
+USER syspet
+CMD ["/bin/bash", "-c", "while true; do /app/brain.sh; sleep 15; done"]
