@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>SysPet — Football Legend Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" data-view="dashboard"><span class="brand-mark">⚽</span><span><b>SysPet</b><small>Your computer has feelings.</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="history"><span>▥</span> History</button>
+        <button class="nav-link" data-view="alerts"><span>♧</span> Alerts <i id="alert-count" class="nav-count">0</i></button>
+        <button class="nav-link" data-view="report"><span>▤</span> Report</button>
+        <button class="nav-link" data-view="about"><span>ⓘ</span> About</button>
+      </nav>
+      <div class="sidebar-art"><div class="eye-symbol">⚽</div><p>YOUR TEAMMATE</p><span>🏆</span></div>
+      <div class="sidebar-foot"><span class="live-dot"></span> Monitoring active</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">OPERATING SYSTEMS · LIVE MONITOR</p><h1 id="page-title">Football Legend Dashboard</h1></div><div class="top-actions"><span class="live-pill"><i></i> LIVE MONITORING</span><span class="clock" id="clock">--:--:--</span></div></header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="dashboard-grid">
+          <section class="pet-panel panel">
+            <div class="panel-kicker">YOUR FOOTBALL COMPANION <span>⚽</span></div>
+            <div class="pet-stage"><div class="stage-glow"></div><img id="main-pet" src="assets/happy.webp" alt="3D Football Legend SysPet mascot"/><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div></div>
+            <div class="mood-plaque"><span class="plaque-icon" id="mood-symbol">☀</span><div><small>CURRENT MOOD</small><strong id="mood-name">Waiting</strong></div></div>
+            <p class="pet-sentence" id="mood-sentence">I am waking up and checking the system.</p>
+            <p class="updated" id="updated">Waiting for first measurement…</p>
+          </section>
+
+          <section class="metrics-area">
+            <div class="metric-grid">
+              <article class="metric-card panel cpu"><div class="metric-top"><span class="metric-icon">▦</span><span class="metric-label">CPU USAGE</span></div><strong id="cpu">—</strong><div class="meter"><i id="cpu-bar"></i></div></article>
+              <article class="metric-card panel memory"><div class="metric-top"><span class="metric-icon">▤</span><span class="metric-label">MEMORY USED</span></div><strong id="mem">—</strong><div class="meter"><i id="mem-bar"></i></div></article>
+              <article class="metric-card panel disk"><div class="metric-top"><span class="metric-icon">▣</span><span class="metric-label">DISK USED</span></div><strong id="disk">—</strong><div class="meter"><i id="disk-bar"></i></div></article>
+              <article class="metric-card panel load"><div class="metric-top"><span class="metric-icon">⌁</span><span class="metric-label">LOAD · 1 MIN</span></div><strong id="load">—</strong><small>System load average</small></article>
+              <article class="metric-card panel temp"><div class="metric-top"><span class="metric-icon">♨</span><span class="metric-label">TEMP / EXTRA</span></div><strong id="temp">—</strong><small id="temp-label">CPU temperature or swap</small></article>
+              <article class="metric-card panel free"><div class="metric-top"><span class="metric-icon">▤</span><span class="metric-label">FREE DISK</span></div><strong id="free">—</strong><small>GB available</small></article>
+              <article class="metric-card panel network"><div class="metric-top"><span class="metric-icon">⇄</span><span class="metric-label">NETWORK RX / TX</span></div><strong id="network">—</strong><small>Cumulative bytes</small></article>
+            </div>
+            <div class="info-grid">
+              <article class="panel forecast-card"><div class="section-heading"><div><span class="heading-icon">𓇌</span><h2>Brain Forecast</h2></div><span class="tag">NEXT 30 MIN</span></div><div class="forecast-status" id="forecast-status"><span class="status-orb"></span><strong>Waiting</strong></div><p id="forecast">Waiting for enough history.</p><small>Prediction is based on recent recorded trends.</small></article>
+              <article class="panel alerts-card"><div class="section-heading"><div><span class="heading-icon">♧</span><h2>Recent Activity</h2></div><button class="text-button" data-view="alerts">VIEW ALL</button></div><ul id="dashboard-alerts" class="alert-list"><li class="empty">No alerts recorded.</li></ul></article>
+            </div>
+          </section>
+        </div>
+        <section class="panel chart-panel"><div class="section-heading"><div><span class="heading-icon">⌁</span><h2>System Activity</h2></div><span class="tag">RECENT MEASUREMENTS</span></div><div class="chart-legend"><span><i class="legend-cpu"></i> CPU</span><span><i class="legend-mem"></i> Memory</span><span><i class="legend-disk"></i> Disk</span></div><canvas id="history-chart" height="150" aria-label="Recent CPU, memory and disk measurements"></canvas></section>
+        <section class="panel moods-panel"><div class="section-heading"><div><span class="heading-icon">🏆</span><h2>The Seven Moods of SysPet</h2></div><span class="tag">ONE LEGEND · SEVEN FEELINGS</span></div><div id="mood-gallery" class="mood-gallery"></div></section>
+      </section>
+
+      <section class="view" id="view-history"><section class="panel page-panel"><div class="section-heading"><div><span class="heading-icon">▥</span><h2>Measurement History</h2></div><span class="tag">LATEST 60 RECORDS</span></div><p class="page-intro">Recent measurements collected by the Senses service.</p><div id="history-summary" class="history-summary"><div class="history-stat"><small>CPU AVERAGE</small><strong>Calculating...</strong></div><div class="history-stat"><small>MEMORY AVERAGE</small><strong>Calculating...</strong></div><div class="history-stat"><small>DISK AVERAGE</small><strong>Calculating...</strong></div></div><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>CPU</th><th>Memory</th><th>Disk</th><th>Load</th><th>Free disk</th></tr></thead><tbody id="history-body"><tr><td colspan="6" class="empty">Waiting for measurements…</td></tr></tbody></table></div></section></section>
+
+      <section class="view" id="view-alerts"><section class="panel page-panel"><div class="section-heading"><div><span class="heading-icon">♧</span><h2>System Alerts</h2></div><span class="tag">LATEST EVENTS</span></div><p class="page-intro">Warnings, recoveries and security events recorded by SysPet.</p><ul id="all-alerts" class="full-alert-list"><li class="empty">No alerts recorded.</li></ul></section></section>
+
+      <section class="view" id="view-report"><section class="panel page-panel"><div class="section-heading"><div><span class="heading-icon">▤</span><h2>Last-hour Report</h2></div><span class="tag">LIVE DATA SNAPSHOT</span></div><p class="page-intro">A quick summary from the measurements currently available to the dashboard. The generated HTML report remains in <code>reports/last-hour-report.html</code>.</p><div class="report-stats" id="report-stats"></div><div class="table-wrap"><table><thead><tr><th>Metric</th><th>Minimum</th><th>Average</th><th>Maximum</th></tr></thead><tbody id="report-body"><tr><td colspan="4" class="empty">Waiting for measurements…</td></tr></tbody></table></div></section></section>
+
+      <section class="view" id="view-about"><section class="panel page-panel about-panel"><div class="about-emblem">⚽</div><p class="eyebrow">YOUR FOOTBALL LEGEND COMPANION</p><h2>Meet Football Legend SysPet</h2><p>SysPet turns real system health measurements into the moods of a small digital companion. The Senses collect system metrics, the Brain predicts possible trouble, and the Guard Dog watches for suspicious activity.</p><div class="about-points"><div><b>01 · SENSES</b><span>CPU, memory, disk, network, load and temperature.</span></div><div><b>02 · BRAIN</b><span>Trend-based prediction for the next 30 minutes.</span></div><div><b>03 · GUARD DOG</b><span>Defensive checks and security event logging.</span></div><div><b>04 · THE FACE</b><span>Seven moods driven by live system conditions.</span></div></div></section></section>
+      <footer>SysPet · Football Legend Edition <span>Built with Bash, AWK, Python, HTML, CSS & JavaScript</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body></html>
